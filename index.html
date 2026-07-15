@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alperen & Hanımefendi - Nişan Davetiyesi</title>
+    <!-- Google Fonts: El yazısı ve Arapça fontlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+        /* ----------------------------------------------
+                   RESET & TEMEL
+                ------------------------------------------------ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #fcf0ec 0%, #fde8e0 100%);
+            font-family: 'Playfair Display', serif;
+            padding: 20px;
+            position: relative;
+            /* Işık efekti için */
+        }
+
+        /* Yumuşak doğal ışık parlaması */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 255, 240, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ----------------------------------------------
+                   BAŞLANGIÇ EKRANI (Mühür + A&A)
+                ------------------------------------------------ */
+        #initial {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        #seal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #seal-container:hover {
+            transform: scale(1.03);
+        }
+
+        /* Balmumu mührü */
+        #seal {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #6fbf73, #1f5a2a);
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.25),
+                inset 0 -8px 20px rgba(0, 0, 0, 0.4),
+                inset 0 8px 20px rgba(255, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 6px solid #c9a87c;
+            /* balmumu kenarı */
+        }
+
+        /* Balmumu dokusu için hafif desen */
+        #seal::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 200, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #seal span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            letter-spacing: 6px;
+            color: #fff;
+            text-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.5),
+                0 0 0 2px rgba(255, 255, 255, 0.2);
+            z-index: 2;
+            user-select: none;
+        }
+
+        /* A&A harfleri (mühür altı, sağda) */
+        #initials {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #1f5a2a;
+            text-align: right;
+            width: 100%;
+            padding-right: 15px;
+            margin-top: -20px;
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.08);
+            letter-spacing: 4px;
+            transition: all 0.4s ease;
+        }
+
+        /* ----------------------------------------------
+                   DAVETİYE KARTI (başlangıçta gizli)
+                ------------------------------------------------ */
+        #invitation {
+            display: none;
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 252, 248, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 40px 40px 30px 30px;
+            padding: 40px 35px 50px;
+            box-shadow:
+                0 30px 70px rgba(100, 70, 60, 0.15),
+                0 0 0 1px rgba(255, 240, 230, 0.5);
+            animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            border: 1px solid rgba(255, 235, 220, 0.4);
+        }
+
+        /* Animasyonlar */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ----------------------------------------------
+                   SÜSLEMELER (çiçekler, kemer)
+                ------------------------------------------------ */
+        .decoration-top {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            height: 120px;
+        }
+
+        /* Kemer illüstrasyonu */
+        .arch-svg {
+            width: 180px;
+            height: 100px;
+            opacity: 0.6;
+        }
+
+        /* Çiçek SVG'leri konumlandırma */
+        .flower-svg {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.7;
+        }
+        .flower-svg.f1 {
+            top: -10px;
+            left: 10px;
+            transform: rotate(-15deg);
+            width: 70px;
+            height: 70px;
+        }
+        .flower-svg.f2 {
+            top: -5px;
+            right: 5px;
+            transform: rotate(20deg);
+            width: 65px;
+            height: 65px;
+        }
+        .flower-svg.f3 {
+            bottom: 5px;
+            left: 50px;
+            transform: rotate(10deg);
+            width: 50px;
+            height: 50px;
+            opacity: 0.5;
+        }
+        .flower-svg.f4 {
+            bottom: 0;
+            right: 40px;
+            transform: rotate(-8deg);
+            width: 55px;
+            height: 55px;
+            opacity: 0.5;
+        }
+
+        /* Sayfaya dağılmış arka plan çiçekleri */
+        .bg-flower {
+            position: fixed;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bg-flower.bg1 {
+            top: 5%;
+            left: 3%;
+            width: 100px;
+            height: 100px;
+            transform: rotate(30deg);
+        }
+        .bg-flower.bg2 {
+            bottom: 8%;
+            right: 2%;
+            width: 130px;
+            height: 130px;
+            transform: rotate(-20deg);
+        }
+        .bg-flower.bg3 {
+            top: 20%;
+            right: 6%;
+            width: 70px;
+            height: 70px;
+            opacity: 0.1;
+        }
+        .bg-flower.bg4 {
+            bottom: 25%;
+            left: 4%;
+            width: 90px;
+            height: 90px;
+            opacity: 0.12;
+        }
+
+        /* ----------------------------------------------
+                   DAVETİYE İÇERİK
+                ------------------------------------------------ */
+        .invitation-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .invitation-content h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            font-weight: 400;
+            color: #3d2c2a;
+            margin: 10px 0 5px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(180, 120, 100, 0.1);
+        }
+
+        .invitation-content .sub-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #7a5a4a;
+            margin-bottom: 25px;
+            border-top: 1px solid #e8d5c8;
+            border-bottom: 1px solid #e8d5c8;
+            display: inline-block;
+            padding: 6px 24px;
+            letter-spacing: 3px;
+        }
+
+        .detail-block {
+            margin: 25px 0;
+        }
+
+        .detail-block .date-time {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d4a2a;
+            letter-spacing: 2px;
+            background: rgba(235, 215, 200, 0.2);
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 50px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(200, 170, 150, 0.2);
+        }
+
+        .detail-block .location {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            color: #4d3a30;
+        }
+
+        .detail-block .location strong {
+            font-weight: 700;
+            color: #1f5a2a;
+        }
+
+        .detail-block .address {
+            font-size: 1rem;
+            color: #6a554a;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 24px;
+            background: #1f5a2a;
+            color: #fff;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(31, 90, 42, 0.3);
+        }
+        .map-link:hover {
+            background: #2d7a3a;
+        }
+
+        /* Sayaç */
+        #counter {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3d2c2a;
+            background: rgba(255, 240, 230, 0.6);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px 0 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(200, 170, 150, 0.15);
+            min-width: 280px;
+        }
+
+        /* Arapça metin (Rika hattı görünümü) */
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d2a2a;
+            text-align: center;
+            direction: rtl;
+            margin: 25px 0 10px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+            background: rgba(245, 235, 225, 0.3);
+            padding: 15px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(200, 175, 160, 0.15);
+        }
+
+        .turkish-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #5a4a3a;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Müzik kontrolü (gizli) */
+        #bg-music {
+            display: none;
+        }
+
+        /* ----------------------------------------------
+                   RESPONSIVE
+                ------------------------------------------------ */
+        @media (max-width: 600px) {
+            #seal {
+                width: 160px;
+                height: 160px;
+            }
+            #seal span {
+                font-size: 2.2rem;
+                letter-spacing: 4px;
+            }
+            #initials {
+                font-size: 3.8rem;
+                padding-right: 5px;
+                margin-top: -15px;
+            }
+            #invitation {
+                padding: 30px 20px 40px;
+                border-radius: 30px;
+            }
+            .invitation-content h1 {
+                font-size: 2.8rem;
+            }
+            .detail-block .date-time {
+                font-size: 1.4rem;
+                padding: 4px 18px;
+            }
+            .decoration-top {
+                height: 80px;
+            }
+            .arch-svg {
+                width: 120px;
+                height: 70px;
+            }
+            .flower-svg {
+                width: 40px !important;
+                height: 40px !important;
+            }
+            .flower-svg.f1 {
+                width: 50px !important;
+                height: 50px !important;
+                left: 0;
+            }
+            .flower-svg.f2 {
+                width: 50px !important;
+                height: 50px !important;
+                right: 0;
+            }
+            .bg-flower {
+                display: none;
+            }
+            #counter {
+                font-size: 1.1rem;
+                min-width: auto;
+                padding: 10px 16px;
+            }
+            .arabic-text {
+                font-size: 1.3rem;
+                padding: 10px 5px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .invitation-content h1 {
+                font-size: 2.2rem;
+            }
+            .detail-block .date-time {
+                font-size: 1.2rem;
+            }
+            #seal {
+                width: 130px;
+                height: 130px;
+            }
+            #seal span {
+                font-size: 1.8rem;
+            }
+            #initials {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka plan çiçek süsleri (sabit) -->
+    <svg class="bg-flower bg1" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="18" fill="#f7d0c0" />
+        <circle cx="50" cy="18" r="14" fill="#fad6cc" />
+        <circle cx="50" cy="82" r="14" fill="#fad6cc" />
+        <circle cx="18" cy="50" r="14" fill="#fad6cc" />
+        <circle cx="82" cy="50" r="14" fill="#fad6cc" />
+        <circle cx="28" cy="28" r="12" fill="#f5c8b8" />
+        <circle cx="72" cy="72" r="12" fill="#f5c8b8" />
+        <circle cx="28" cy="72" r="12" fill="#f5c8b8" />
+        <circle cx="72" cy="28" r="12" fill="#f5c8b8" />
+        <circle cx="50" cy="50" r="10" fill="#fff4ea" />
+    </svg>
+    <svg class="bg-flower bg2" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="18" fill="#f0d5c8" />
+        <circle cx="50" cy="18" r="14" fill="#f4dcd0" />
+        <circle cx="50" cy="82" r="14" fill="#f4dcd0" />
+        <circle cx="18" cy="50" r="14" fill="#f4dcd0" />
+        <circle cx="82" cy="50" r="14" fill="#f4dcd0" />
+        <circle cx="28" cy="28" r="12" fill="#ebcbb8" />
+        <circle cx="72" cy="72" r="12" fill="#ebcbb8" />
+        <circle cx="28" cy="72" r="12" fill="#ebcbb8" />
+        <circle cx="72" cy="28" r="12" fill="#ebcbb8" />
+        <circle cx="50" cy="50" r="10" fill="#fff4ea" />
+    </svg>
+    <svg class="bg-flower bg3" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="12" fill="#f0d5c8" />
+        <circle cx="50" cy="15" r="10" fill="#f4dcd0" />
+        <circle cx="50" cy="85" r="10" fill="#f4dcd0" />
+        <circle cx="15" cy="50" r="10" fill="#f4dcd0" />
+        <circle cx="85" cy="50" r="10" fill="#f4dcd0" />
+        <circle cx="50" cy="50" r="6" fill="#fff4ea" />
+    </svg>
+    <svg class="bg-flower bg4" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="15" fill="#f7d0c0" />
+        <circle cx="50" cy="15" r="12" fill="#fad6cc" />
+        <circle cx="50" cy="85" r="12" fill="#fad6cc" />
+        <circle cx="15" cy="50" r="12" fill="#fad6cc" />
+        <circle cx="85" cy="50" r="12" fill="#fad6cc" />
+        <circle cx="50" cy="50" r="8" fill="#fff4ea" />
+    </svg>
+
+    <!-- ========== BAŞLANGIÇ EKRANI (Mühür) ========== -->
+    <div id="initial">
+        <div id="seal-container" onclick="openInvitation()">
+            <div id="seal">
+                <span>TIKLA</span>
+            </div>
+            <div id="initials">A&amp;A</div>
+        </div>
+    </div>
+
+    <!-- ========== DAVETİYE KARTI (başlangıçta gizli) ========== -->
+    <div id="invitation">
+        <div class="invitation-content">
+
+            <!-- Üst süslemeler: kemer + çiçekler -->
+            <div class="decoration-top">
+                <!-- Kemer SVG -->
+                <svg class="arch-svg" viewBox="0 0 200 100">
+                    <rect x="20" y="30" width="8" height="70" fill="#dccbb8" rx="3" />
+                    <rect x="172" y="30" width="8" height="70" fill="#dccbb8" rx="3" />
+                    <path d="M24 30 Q100 -15 176 30" stroke="#dccbb8" stroke-width="5" fill="none" />
+                    <path d="M24 30 Q100 -5 176 30" stroke="#e8d9c8" stroke-width="3" fill="none" />
+                </svg>
+
+                <!-- Çiçekler -->
+                <svg class="flower-svg f1" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="16" fill="#fce1d4" />
+                    <circle cx="50" cy="20" r="12" fill="#fce8dd" />
+                    <circle cx="50" cy="80" r="12" fill="#fce8dd" />
+                    <circle cx="20" cy="50" r="12" fill="#fce8dd" />
+                    <circle cx="80" cy="50" r="12" fill="#fce8dd" />
+                    <circle cx="30" cy="30" r="10" fill="#fad0c0" />
+                    <circle cx="70" cy="70" r="10" fill="#fad0c0" />
+                    <circle cx="30" cy="70" r="10" fill="#fad0c0" />
+                    <circle cx="70" cy="30" r="10" fill="#fad0c0" />
+                    <circle cx="50" cy="50" r="8" fill="#fff9f0" />
+                </svg>
+                <svg class="flower-svg f2" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="14" fill="#f7d5c5" />
+                    <circle cx="50" cy="18" r="10" fill="#fae0d2" />
+                    <circle cx="50" cy="82" r="10" fill="#fae0d2" />
+                    <circle cx="18" cy="50" r="10" fill="#fae0d2" />
+                    <circle cx="82" cy="50" r="10" fill="#fae0d2" />
+                    <circle cx="50" cy="50" r="7" fill="#fff9f0" />
+                </svg>
+                <svg class="flower-svg f3" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="10" fill="#fce1d4" />
+                    <circle cx="50" cy="15" r="8" fill="#fce8dd" />
+                    <circle cx="50" cy="85" r="8" fill="#fce8dd" />
+                    <circle cx="15" cy="50" r="8" fill="#fce8dd" />
+                    <circle cx="85" cy="50" r="8" fill="#fce8dd" />
+                    <circle cx="50" cy="50" r="5" fill="#fff9f0" />
+                </svg>
+                <svg class="flower-svg f4" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="12" fill="#f7d5c5" />
+                    <circle cx="50" cy="18" r="9" fill="#fae0d2" />
+                    <circle cx="50" cy="82" r="9" fill="#fae0d2" />
+                    <circle cx="18" cy="50" r="9" fill="#fae0d2" />
+                    <circle cx="82" cy="50" r="9" fill="#fae0d2" />
+                    <circle cx="50" cy="50" r="6" fill="#fff9f0" />
+                </svg>
+            </div>
+
+            <!-- Ana başlık -->
+            <h1>hanımefendi &amp; Alperen</h1>
+            <div class="sub-title">✨ Nişan Merasimi ✨</div>
+
+            <!-- Tarih & Saat -->
+            <div class="detail-block">
+                <div class="date-time">22.07.2026 · 19:00</div>
+            </div>
+
+            <!-- Geri sayım -->
+            <div id="counter">0 gün 0 saat 0 dakika 0 saniye</div>
+
+            <!-- Yer -->
+            <div class="detail-block">
+                <div class="location"><strong>Yakamoz Düğün Salonu</strong></div>
+                <div class="address">Selçuklu, Köprüağzı Cd., 44050 Battalgazi/Malatya</div>
+                <a class="map-link" href="https://www.google.com/maps?q=Selçuklu,+Köprüağzı+Cd.,+44050+Battalgazi/Malatya" target="_blank">📍 Haritada Göster</a>
+            </div>
+
+            <!-- Google Fonts'tan Rika (Ruqaa) yazı tipini çağırıyoruz -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&display=swap" rel="stylesheet">
+
+<style>
+  .osmanlica-rika {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 2rem;
+    direction: rtl; /* Sağdan sola yazım için kritik */
+    text-align: right;
+  }
+</style>
+
+<!-- Kullanım -->
+<div class="osmanlica-rika" lang="ota-Arab">
+    كیشی سودیگی ایلە برابردر. ( حضرتی محمّد)
+</div>
+
+            <!-- Türkçe karşılama -->
+            <div class="turkish-text">
+                Siz sevdiklerimizi de aramızda görmekten kıvanç duyarız.
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Ses dosyası (kendi müziğinizi ekleyin) -->
+    <audio id="bg-music" loop>
+        <source src="muzik.mp3" type="audio/mpeg" />
+        Tarayıcınız ses elementini desteklemiyor.
+    </audio>
+
+    <script>
+        // ------------------------------------------------------------------
+        // 1. DAVETİYEYİ AÇ
+        // ------------------------------------------------------------------
+        function openInvitation() {
+            // Müziği başlat (kullanıcı etkileşimi ile)
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(e) {
+                console.log('Müzik başlatılamadı: ' + e);
+            });
+
+            // Başlangıç ekranını gizle (mühür ve A&A)
+            var initial = document.getElementById('initial');
+            initial.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            initial.style.opacity = '0';
+            initial.style.transform = 'scale(0.9)';
+
+            // Davetiyeyi göster
+            var invitation = document.getElementById('invitation');
+            invitation.style.display = 'block';
+
+            // Sayaç güncellemelerini başlat
+            updateCounter();
+            setInterval(updateCounter, 1000);
+
+            // (opsiyonel) Başlangıç ekranını tamamen kaldır
+            setTimeout(function() {
+                initial.style.display = 'none';
+            }, 700);
+        }
+
+        // ------------------------------------------------------------------
+        // 2. GERİ SAYIM
+        // ------------------------------------------------------------------
+        function updateCounter() {
+            var target = new Date('2026-07-22T19:00:00').getTime();
+            var now = new Date().getTime();
+            var diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('counter').innerHTML = '🎉 Bugün! 🎉';
+                return;
+            }
+
+            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('counter').innerHTML =
+                days + ' gün ' + hours + ' saat ' + minutes + ' dakika ' + seconds + ' saniye';
+        }
+
+        // ------------------------------------------------------------------
+        // 3. SAYFA YÜKLENDİĞİNDE İLK SAYACI GÖSTER (ama davetiye gizli)
+        // ------------------------------------------------------------------
+        window.onload = function() {
+            // Başlangıçta sayaç boş olmasın, ama davetiye gizli olduğu için önemli değil.
+            // Ama tıklanınca güncellenecek.
+        };
+    </script>
+
+</body>
+</html>
